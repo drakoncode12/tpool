@@ -54,15 +54,6 @@ build.cmd
 количество свободных блоков до и после совпадает (то есть нет ни утечек,
 ни гонок).
 
-## Чего тут нет
-
-Оба компонента рассчитаны на один фиксированный размер (блока / числа
-потоков) при создании — без динамического роста. Для реальной нагрузки
-с неизвестным заранее объёмом лучше WinAPI Thread Pool API
-(`CreateThreadpool` и компания) — он умеет сам менять число потоков,
-таймеры, ожидание хэндлов и асинхронный I/O. Здесь же цель была понять,
-как это устроено изнутри.
-
 ---
 
 # TPOOL (English)
@@ -99,15 +90,6 @@ Thread Pool API such as `CreateThreadpool`).
 Run `build.cmd` to build `test_pools.exe` — a stress test where several
 threads hammer the same pool's `alloc`/`free` concurrently and check that
 the free-block count matches before and after (no leaks, no races).
-
-## What's not here
-
-Both components use a fixed size (block size / thread count) chosen at
-creation time, with no dynamic growth. For real-world workloads with
-unknown load, the WinAPI Thread Pool API (`CreateThreadpool` & friends)
-is the better choice — it can grow/shrink threads itself, and supports
-timers, wait objects and async I/O. The point here was to understand the
-internals.
 
 ## License
 
